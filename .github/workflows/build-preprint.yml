@@ -18,6 +18,7 @@ permissions:
 
 on:
   push:
+    branches: [main]
     # Only what main.tex reads. Globbing preprint/*.png and preprint/*.jpg would match
     # the poster and slide portraits and rebuild the paper on every poster edit.
     paths:

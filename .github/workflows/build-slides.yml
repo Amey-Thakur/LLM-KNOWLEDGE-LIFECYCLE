@@ -16,6 +16,7 @@ permissions:
 
 on:
   push:
+    branches: [main]
     paths:
       - 'preprint/presentation.tex'
       - 'preprint/amey-thakur.jpg'

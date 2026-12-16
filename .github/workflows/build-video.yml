@@ -21,6 +21,7 @@ permissions:
 
 on:
   push:
+    branches: [main]
     paths:
       - 'tools/video/**'
       - 'experiments/counterfactual_summary.json'

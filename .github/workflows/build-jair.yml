@@ -19,6 +19,7 @@ permissions:
 
 on:
   push:
+    branches: [main]
     paths:
       - 'paper/main.tex'
       - 'paper/references.bib'
