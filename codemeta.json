@@ -67,7 +67,8 @@
         "ameyarc"
     ],
     "url": "https://huggingface.co/spaces/ameythakur/llm-knowledge-lifecycle",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "datePublished": "2026-08-18",
-    "referencePublication": "https://github.com/Amey-Thakur/LLM-KNOWLEDGE-LIFECYCLE"
+    "dateModified": "2026-12-16",
+    "referencePublication": "https://vixra.org/abs/2611.0038"
 }
