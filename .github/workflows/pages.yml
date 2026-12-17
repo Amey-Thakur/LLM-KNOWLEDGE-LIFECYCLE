@@ -32,12 +32,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -70,6 +67,17 @@ jobs:
         with:
           path: _site
 
+  # deploy-pages reads the artifact back through the Actions API, and that API
+  # does not list an artifact uploaded by the job asking for it: on 16 December
+  # 2026 it answered "Found 0 artifact(s)" four tenths of a second after a
+  # successful 26 MB upload. A separate job sees it.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
